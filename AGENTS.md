@@ -1,4 +1,4 @@
-# Agent skills repo
+# zstack: agent skills repo
 
 This repo is the source of truth for the user's personal agent skills. Every
 folder in `skills/` that has a `SKILL.md` is linked into `~/.claude/skills/`

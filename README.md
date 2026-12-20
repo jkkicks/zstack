@@ -1,4 +1,4 @@
-# skills
+# zstack
 
 My agent skills, synced to every machine I code on. One git repo is the source
 of truth; every machine pulls it every 15 minutes and links each skill into the
@@ -29,15 +29,15 @@ Needs `git`, and `gh` (authenticated) for the PR skills.
 **macOS / Linux**
 
 ```sh
-git clone REPO_URL ~/Dev/skills
-~/Dev/skills/scripts/install.sh
+git clone https://github.com/jkkicks/zstack ~/Dev/zstack
+~/Dev/zstack/scripts/install.sh
 ```
 
 **Windows** (PowerShell, no admin needed)
 
 ```powershell
-git clone REPO_URL $HOME\Documents\Dev\skills
-powershell -ExecutionPolicy Bypass -File $HOME\Documents\Dev\skills\scripts\install.ps1
+git clone https://github.com/jkkicks/zstack $HOME\Documents\Dev\zstack
+powershell -ExecutionPolicy Bypass -File $HOME\Documents\Dev\zstack\scripts\install.ps1
 ```
 
 Clone anywhere you like; the scripts find the repo from their own location.
