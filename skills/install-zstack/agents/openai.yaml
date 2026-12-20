@@ -1,0 +1,4 @@
+interface:
+  display_name: "Install zstack"
+  short_description: "Set up the synced personal skills on a machine"
+  default_prompt: "Use $install-zstack to set up my skills on this machine."

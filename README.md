@@ -17,6 +17,7 @@ push, and it shows up everywhere.
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem. |
 | `leaving-pr-comments` | (automatic) | Formats comments an agent posts on your behalf. |
 | `my-skills` | "make this a skill" | Creates or edits a skill in this repo and pushes it. |
+| `install-zstack` | "set up zstack on my VPS" | Installs or repairs zstack on this or another machine (T3 linked machine or SSH). |
 
 `full-send` and `full-stop` use `file-pr`, `babysit-pr`, and
 `leaving-pr-comments`. See [UPSTREAM.md](UPSTREAM.md) for where each one came
@@ -24,7 +25,16 @@ from.
 
 ## Set up a machine
 
-Needs `git`, and `gh` (authenticated) for the PR skills.
+**With an agent.** On a machine that already has zstack, say "set up zstack on
+<machine>" and `install-zstack` does it over SSH or a T3 Code linked machine.
+On a fresh machine with no skills yet, give any agent this:
+
+> Set up zstack on this machine: follow https://raw.githubusercontent.com/jkkicks/zstack/main/INSTALL.md
+
+[INSTALL.md](INSTALL.md) checks prerequisites, clones, installs, verifies, and
+reports back.
+
+**By hand.** Needs `git`, and `gh` (authenticated) for the PR skills.
 
 **macOS / Linux**
 
