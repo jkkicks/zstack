@@ -19,7 +19,14 @@ $Log     = Join-Path $State 'sync.log'
 $Targets = @((Join-Path $HOME '.claude\skills'), (Join-Path $HOME '.agents\skills'))
 
 New-Item -ItemType Directory -Force $State, $Config | Out-Null
-[IO.File]::WriteAllText((Join-Path $Config 'repo'), "$Repo`n")
+# Remember where the repo was last time, so links into an old clone location count as ours.
+$repoFile = Join-Path $Config 'repo'
+$PrevSrc = $null
+if (Test-Path $repoFile) {
+  $prev = (Get-Content $repoFile -TotalCount 1).Trim()
+  if ($prev -and $prev -ine $Repo) { $PrevSrc = Join-Path $prev 'skills' }
+}
+[IO.File]::WriteAllText($repoFile, "$Repo`n")
 
 function Write-Log([string]$msg) {
   $line = "{0} {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $msg
@@ -77,11 +84,14 @@ try {
   foreach ($target in $Targets) {
     New-Item -ItemType Directory -Force $target | Out-Null
 
-    # Remove our links whose skill is gone or excluded here.
+    # Remove our links whose skill is gone, excluded here, or in the repo's old location.
     foreach ($item in Get-ChildItem -LiteralPath $target -Force -Directory -ErrorAction SilentlyContinue) {
       $dest = Get-LinkTarget $item
-      if (-not $dest -or -not $dest.StartsWith("$Src\", [StringComparison]::OrdinalIgnoreCase)) { continue }
-      if (-not (Test-Path (Join-Path $dest 'SKILL.md')) -or $excluded -contains $item.Name) {
+      if (-not $dest) { continue }
+      $current = $dest.StartsWith("$Src\", [StringComparison]::OrdinalIgnoreCase)
+      $old = $PrevSrc -and $dest.StartsWith("$PrevSrc\", [StringComparison]::OrdinalIgnoreCase)
+      if (-not ($current -or $old)) { continue }
+      if ($old -or -not (Test-Path (Join-Path $dest 'SKILL.md')) -or $excluded -contains $item.Name) {
         [IO.Directory]::Delete($item.FullName)  # removes the junction only, never its contents
         Write-Log "unlinked $($item.Name) from $target"
       }

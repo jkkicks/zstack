@@ -27,6 +27,12 @@ for arg in "$@"; do
 done
 
 mkdir -p "$STATE" "$CONFIG"
+# Remember where the repo was last time, so links into an old clone location count as ours.
+PREV_SRC=""
+if [ -f "$CONFIG/repo" ]; then
+  prev="$(head -n 1 "$CONFIG/repo")"
+  [ -n "$prev" ] && [ "$prev" != "$REPO" ] && PREV_SRC="$prev/skills"
+fi
 printf '%s\n' "$REPO" > "$CONFIG/repo"
 
 log() {
@@ -87,13 +93,18 @@ excluded() {
 for target in "${TARGETS[@]}"; do
   mkdir -p "$target"
 
-  # Remove our links whose skill is gone or excluded here.
+  # Remove our links whose skill is gone, excluded here, or in the repo's old location.
   for link in "$target"/*; do
     [ -L "$link" ] || continue
     dest="$(readlink "$link")"
-    case "$dest" in "$SRC"/*) ;; *) continue ;; esac
+    old=0
+    case "$dest" in
+      "$SRC"/*) ;;
+      *) [ -n "$PREV_SRC" ] && case "$dest" in "$PREV_SRC"/*) old=1 ;; esac
+         [ "$old" = 1 ] || continue ;;
+    esac
     name="$(basename "$link")"
-    if [ ! -f "$dest/SKILL.md" ] || excluded "$name"; then
+    if [ "$old" = 1 ] || [ ! -f "$dest/SKILL.md" ] || excluded "$name"; then
       rm "$link" && log "unlinked $name from $target"
     fi
   done
