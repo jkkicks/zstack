@@ -2,3 +2,4 @@
 Thumbs.db
 *.log
 .local/
+__pycache__/

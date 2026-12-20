@@ -1,0 +1,4 @@
+interface:
+  display_name: "My Skills"
+  short_description: "Create or edit a personal skill synced to every machine"
+  default_prompt: "Use $my-skills to turn this into a skill I can use everywhere."

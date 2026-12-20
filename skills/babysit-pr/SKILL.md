@@ -14,7 +14,7 @@ Never write your own polling or `sleep` loop. Use one watcher per PR:
   handing off, blocking, or asking the user a question.
 - **Outside T3 Code:** Run `scripts/pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]`
   from this skill's directory (exit 0 = ready/merged, 1 = needs action, 2 = bad
-  input).
+  input). On Windows, run it as `python scripts/pr-wait ...`.
 
 If a wake needs no action, end your turn silently (never post "still waiting").
 If watching fails on GitHub rate limits, check
