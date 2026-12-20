@@ -47,13 +47,25 @@ Undo with `install.sh --uninstall` or `install.ps1 -Uninstall`.
 
 ## How it works
 
+These install as **user-level** skills: they load in every session on the
+machine, whatever project you're in, and never touch any project's own files.
+
 ```
-REPO/skills/<name>/  <── ~/.claude/skills/<name>   Claude Code (and T3 Code's Claude sessions)
-                     <── ~/.agents/skills/<name>   Codex (and T3 Code's Codex sessions)
+~/.claude/skills/<name>  ──> REPO/skills/<name>/   Claude Code (and T3 Code's Claude sessions)
+~/.agents/skills/<name>  ──> REPO/skills/<name>/   Codex (and T3 Code's Codex sessions)
 ```
 
 Each skill is a symlink on macOS and Linux and a directory junction on
-Windows, so the harnesses read straight from the repo. Each sync run:
+Windows, so the harnesses read straight from the repo.
+
+Project-level skills work as usual alongside these: a codebase can commit its
+own skills in `<project>/.claude/skills/` or `<project>/.agents/skills/`, and
+they load only in that project. Skills that only make sense in one codebase
+belong there, not here. Give them names that don't clash with the ones in this
+repo. This repo keeps its skills in `skills/`, not `.claude/skills/`, so
+working inside it doesn't load them twice.
+
+Each sync run:
 
 1. Fetches. Fast-forwards if behind, rebases local commits if both sides moved
    (aborting cleanly on a conflict), and pushes commits made on this machine.
@@ -82,9 +94,6 @@ git add -A && git commit -m "Add my-new-skill" && git push
 Uncommitted edits stay local. Committed ones are pushed by the next sync even
 if you forget to push. Already-open agent sessions may need a restart to see a
 brand-new skill; edits to an existing skill apply on its next use.
-
-Skills that only make sense in one codebase belong in that project's
-`.claude/skills/` or `.agents/skills/`, not here.
 
 ## Keep a skill off one machine
 
