@@ -17,7 +17,7 @@ if [ "${1:-}" = "--uninstall" ]; then
     launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
     rm -f "$PLIST"
   else
-    (crontab -l 2>/dev/null | grep -vF "$CRON_TAG") | crontab - || true
+    { crontab -l 2>/dev/null || true; } | { grep -vF "$CRON_TAG" || true; } | crontab - || true
   fi
   for target in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
     for link in "$target"/*; do
@@ -55,7 +55,8 @@ else
   command -v crontab >/dev/null || { echo "crontab not found: install cron, or run $SYNC from a systemd timer." >&2; exit 1; }
   line="*/15 * * * * /bin/bash '$SYNC' --quiet $CRON_TAG"
   boot="@reboot sleep 60 && /bin/bash '$SYNC' --quiet $CRON_TAG"
-  (crontab -l 2>/dev/null | grep -vF "$CRON_TAG"; echo "$line"; echo "$boot") | crontab -
+  existing="$(crontab -l 2>/dev/null | grep -vF "$CRON_TAG" || true)"
+  { [ -n "$existing" ] && printf '%s\n' "$existing"; printf '%s\n%s\n' "$line" "$boot"; } | crontab -
   echo "Scheduled with cron: at boot and every 15 minutes."
 fi
 echo "Log: ~/.local/state/agent-skills/sync.log"
