@@ -13,6 +13,7 @@ push, and it shows up everywhere.
 | `council` | "council" | Reviews with three models from different providers until they agree. |
 | `full-send` | "full send" | Takes a change all the way to a merged PR, unattended. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
+| `taste-skill` | "taste skill", "use taste" | Designs or redesigns a site or web app so it doesn't look AI-made. Needs Node 22+ and Chrome or Edge. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, fixing real findings. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem. |
 | `leaving-pr-comments` | (automatic) | Formats comments an agent posts on your behalf. |
